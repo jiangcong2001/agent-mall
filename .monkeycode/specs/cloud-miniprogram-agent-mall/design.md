@@ -1,11 +1,11 @@
-# 技术设计文档 - 十一合一代付商城系统
+# 技术设计文档 - 五代付商城系统
 
 定义名: cloud-miniprogram-agent-mall
 更新日期: 2026-06-20
 
 ## 描述
 
-十一合一代付商城系统基于 Node.js (Express) + React.js 构建，集成 11 套高仿主流电商平台前端模板。系统支持微信 H5、QQ H5、浏览器多端访问，提供 5 种支付渠道（微信支付、支付宝、易支付、码支付、个人收款码），实现完整下单->代付->发货->收货->还款交易闭环。内置推广二维码生成、订单分享卡片、自动化脚本等运营工具。
+五代付商城系统基于 Node.js (Express) + React.js 构建，集成 5 套高仿主流电商平台前端模板。系统支持微信 H5、QQ H5、浏览器多端访问，提供 5 种支付渠道（微信支付、支付宝、易支付、码支付、个人收款码），实现完整下单->代付->发货->收货->还款交易闭环。内置推广二维码生成、订单分享卡片、自动化脚本等运营工具。
 
 ## 架构
 
@@ -93,17 +93,11 @@ project/
 │   │   └── templates/         # 11 套模板静态资源
 │   ├── src/
 │   │   ├── templates/         # 模板配置与组件
-│   │   │   ├── meituan/
-│   │   │   ├── xiecheng/
-│   │   │   ├── didi/
-│   │   │   ├── jd/
 │   │   │   ├── pinduoduo/
-│   │   │   ├── eleme/
-│   │   │   ├── maoyan/
-│   │   │   ├── feizhu/
-│   │   │   ├── dewu/
-│   │   │   ├── taobao/
+│   │   │   ├── jd/
+│   │   │   ├── meituan/
 │   │   │   ├── douyin/
+│   │   │   ├── dewu/
 │   │   │   └── registry.js    # 模板注册表
 │   │   ├── pages/             # 业务页面
 │   │   ├── components/        # 通用组件
@@ -514,17 +508,11 @@ QRCodePayAdapter    (个人收款码 - 返回二维码图片 + 凭证上传入�
 
 ```javascript
 const templateRegistry = {
-  meituan: { name: '美团', component: lazy(() => import('./meituan/MeituanTemplate')), styles: './meituan/theme.css' },
-  xiecheng: { name: '携程', component: lazy(() => import('./xiecheng/XiechengTemplate')), styles: './xiecheng/theme.css' },
-  didi: { name: '滴滴出行', component: lazy(() => import('./didi/DidiTemplate')), styles: './didi/theme.css' },
-  jd: { name: '京东', component: lazy(() => import('./jd/JDTemplate')), styles: './jd/theme.css' },
   pinduoduo: { name: '拼多多', component: lazy(() => import('./pinduoduo/PinduoduoTemplate')), styles: './pinduoduo/theme.css' },
-  eleme: { name: '饿了么', component: lazy(() => import('./eleme/ElemeTemplate')), styles: './eleme/theme.css' },
-  maoyan: { name: '猫眼电影', component: lazy(() => import('./maoyan/MaoyanTemplate')), styles: './maoyan/theme.css' },
-  feizhu: { name: '飞猪', component: lazy(() => import('./feizhu/FeizhuTemplate')), styles: './feizhu/theme.css' },
-  dewu: { name: '得物', component: lazy(() => import('./dewu/DewuTemplate')), styles: './dewu/theme.css' },
-  taobao: { name: '淘宝', component: lazy(() => import('./taobao/TaobaoTemplate')), styles: './taobao/theme.css' },
+  jd: { name: '京东', component: lazy(() => import('./jd/JDTemplate')), styles: './jd/theme.css' },
+  meituan: { name: '美团', component: lazy(() => import('./meituan/MeituanTemplate')), styles: './meituan/theme.css' },
   douyin: { name: '抖音', component: lazy(() => import('./douyin/DouyinTemplate')), styles: './douyin/theme.css' },
+  dewu: { name: '得物', component: lazy(() => import('./dewu/DewuTemplate')), styles: './dewu/theme.css' },
 };
 ```
 

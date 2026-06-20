@@ -71,7 +71,7 @@
     - 环境检测工具 utils/env.js（判断微信/QQ/浏览器环境）
     - 参考需求 1、需求 2
   - [ ] 6.2 实现模板注册与切换机制
-    - templates/registry.js：11 套模板元数据注册表
+    - templates/registry.js：5 套模板元数据注册表
     - App.jsx 启动时调用 GET /api/admin/settings 获取 activeTemplate
     - React.lazy + Suspense 动态加载对应模板组件和 CSS
     - 参考需求 2：十一套模板系统
@@ -221,7 +221,7 @@
     - 参考需求 24
   - [ ] 20.2 实现前端系统配置页面
     - AdminSettings.jsx：表单布局
-    - 模板选择下拉（11 个选项带预览缩略图）
+    - 模板选择下拉（5 个选项带预览缩略图）
     - 订单过期时间输入（分钟）
     - 支付成功跳转 URL 输入
     - 分享卡片标题和图标上传
